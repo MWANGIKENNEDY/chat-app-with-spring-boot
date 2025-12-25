@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Application</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #fafafa;
+        }
+        .section h2 {
+            color: #555;
+            margin-top: 0;
+        }
+        .link-button {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 10px 5px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .link-button:hover {
+            background-color: #0056b3;
+        }
+        .api-endpoint {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-left: 4px solid #007bff;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+        .feature-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .feature-list li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Real-Time Chat Application</h1>
+        
+        <div class="section">
+            <h2>📚 API Documentation</h2>
+            <p>Explore the comprehensive API documentation with interactive testing capabilities:</p>
+            <a href="/swagger-ui/index.html" class="link-button">Open Swagger UI</a>
+            <a href="/api-docs" class="link-button">View API Docs (JSON)</a>
+        </div>
+
+        <div class="section">
+            <h2>🔧 Development Tools</h2>
+            <p>Access development and debugging tools:</p>
+            <a href="/h2-console" class="link-button">H2 Database Console</a>
+            <p><small>JDBC URL: jdbc:h2:file:./data/chatdb | Username: sa | Password: (empty)</small></p>
+        </div>
+
+        <div class="section">
+            <h2>🌟 Features</h2>
+            <ul class="feature-list">
+                <li>Real-time messaging using WebSockets</li>
+                <li>JWT-based authentication</li>
+                <li>Multiple chat rooms support</li>
+                <li>RESTful API with Swagger documentation</li>
+                <li>Spring Security integration</li>
+                <li>H2 in-memory database</li>
+                <li>STOMP protocol for WebSocket messaging</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>🔌 API Endpoints</h2>
+            
+            <h3>Authentication</h3>
+            <div class="api-endpoint">POST /api/auth/register - Register new user</div>
+            <div class="api-endpoint">POST /api/auth/login - User login</div>
+            
+            <h3>Chat Rooms</h3>
+            <div class="api-endpoint">GET /api/rooms - Get all chat rooms</div>
+            <div class="api-endpoint">POST /api/rooms - Create new chat room</div>
+            <div class="api-endpoint">GET /api/rooms/{id} - Get room details</div>
+            <div class="api-endpoint">POST /api/rooms/{id}/join - Join chat room</div>
+            <div class="api-endpoint">GET /api/rooms/{id}/messages - Get room messages</div>
+            
+            <h3>WebSocket</h3>
+            <div class="api-endpoint">WS /ws - WebSocket connection endpoint</div>
+            <div class="api-endpoint">/app/chat.sendMessage - Send message</div>
+            <div class="api-endpoint">/topic/room.{roomId} - Subscribe to room</div>
+        </div>
+
+        <div class="section">
+            <h2>🚀 Quick Start</h2>
+            <p>To get started with the API:</p>
+            <ol>
+                <li>Register a new user via <code>POST /api/auth/register</code></li>
+                <li>Login to get JWT token via <code>POST /api/auth/login</code></li>
+                <li>Create or join a chat room using the token</li>
+                <li>Connect to WebSocket for real-time messaging</li>
+            </ol>
+            <p>Use the Swagger UI above to test all endpoints interactively!</p>
+        </div>
+
+        <div class="section">
+            <h2>📖 Documentation</h2>
+            <p>For complete setup instructions, API details, and deployment guide, check the project README.md file.</p>
+        </div>
+    </div>
+</body>
+</html>
